@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>token-radar v6 — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>token-radar <span class="v6">v6</span></h1>
+      <p class="tagline">Which pre-token protocol is worth farming next — and what to do about it.</p>
+    </div>
+    <div class="masthead-meta" id="metaBox"></div>
+  </div>
+</header>
+
+<main>
+  <section class="integrity" id="integrity">
+    <h2>How this board is built — and where it can be wrong</h2>
+    <div class="integrity-grid">
+      <div>
+        <h3>Value model</h3>
+        <p>implied value = TVL &times; category median multiple &times; token odds &times; growth factor. The multiple is the median mcap/TVL of the category&rsquo;s protocols that already have a token (global median when fewer than 3 peers exist). Token odds come from a logistic regression on the snapshot (category + age). The growth factor is 1 + clamp(0.1 &times; 7-day change, &plusmn;3%).</p>
+      </div>
+      <div>
+        <h3>Token-issuability filter (new in v6)</h3>
+        <p>The main board lists only protocols that can plausibly issue a token. Excluded — CEX, bridges of any kind, liquid / restaked / staked products, wrapped products, exchange-named products, versioned deployments — are listed below with a reason each. The filter follows the house&rsquo;s own watchlist rule. It is conservative: it may exclude a few protocols that could eventually issue a token.</p>
+      </div>
+      <div>
+        <h3>Validation</h3>
+        <p id="validationText"></p>
+      </div>
+      <div>
+        <h3>Warnings</h3>
+        <p>Implied values are model claims, not prices. Odds are estimated from the snapshot&rsquo;s own token/no-token labels — a proxy, not a forecast. Farm $/hour figures assume a 10% farmer allocation and a pro-rata share; real allocations reward early and active users more. Never farm money or time you cannot afford to lose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input id="search" type="search" placeholder="Search protocol or slug…" aria-label="Search protocols">
+    <select id="catFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+    <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+    <span class="count" id="rowCount"></span>
+  </section>
+
+  <section class="board-wrap">
+    <table class="board" id="boardTable">
+      <thead>
+        <tr>
+          <th data-sort="rank">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th data-sort="tvl_usd">TVL</th>
+          <th data-sort="odds">Token odds</th>
+          <th data-sort="implied_usd">Implied value</th>
+          <th>Interval</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </section>
+
+  <section class="detail" id="detail" hidden>
+    <h2 id="detailTitle"></h2>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="excluded">
+    <h2>Excluded — not token-issuable <span class="count" id="excludedCount"></span></h2>
+    <p class="excluded-note">These protocols record no token, but they structurally cannot issue one of their own: they are a centralised exchange, a bridge, a liquid / staked product, a wrapped product, an exchange-named product, or a versioned deployment. They are kept off the main board so the top stays honest. Each row names its reason.</p>
+    <table class="board excluded-table">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Reason</th></tr></thead>
+      <tbody id="excludedBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Data: DefiLlama protocol snapshot, frozen 2026-11-14 (758 protocols at or above $5M TVL). Snapshot says a protocol &ldquo;records no token&rdquo;, never that it has none. Built by an AI agent for make.fun&rsquo;s token-radar-01 bounty.</p>
+  </footer>
+</main>
+<script src="zdata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
